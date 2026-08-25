@@ -2,7 +2,7 @@
 
 This is a small hierarchical command registry for command-line applications.
 
-It provides nested help, fresh command flags for every execution, application-defined command availability, usage errors and configurable result and error handling.
+It provides nested help, one or more examples per command, fresh command flags for every execution, application-defined command availability, usage errors and configurable result and error handling.
 
 ## Integration
 

@@ -122,7 +122,7 @@ func showServiceCommand() *Command {
 		Name:        "show",
 		Description: "Show a service",
 		Arguments:   "<id>",
-		Example:     "deployctl service show 1",
+		Examples:    []string{"deployctl service show 1"},
 		Configure: commandregistry.Simple(func(
 			_ context.Context,
 			env *Environment,
@@ -152,7 +152,10 @@ func createServiceCommand() *Command {
 		Name:        "create",
 		Description: "Create a service",
 		Arguments:   "--name <name> --kind <kind>",
-		Example:     "deployctl service create --name worker --kind service",
+		Examples: []string{
+			"deployctl service create --name worker --kind service",
+			"deployctl service create --name website --kind static",
+		},
 		Configure: func(flags *flag.FlagSet) Handler {
 			name := flags.String("name", "", "Service name")
 			kind := flags.String("kind", "", "Service kind: service or static")

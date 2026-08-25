@@ -13,7 +13,7 @@ type Command[Environment any] struct {
 	Name        string
 	Description string
 	Arguments   string
-	Example     string
+	Examples    []string
 
 	Available func(env Environment) bool
 	Configure Configure[Environment]

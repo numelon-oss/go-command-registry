@@ -68,9 +68,15 @@ func (registry *Registry[Environment]) PrintHelp(
 		}
 	}
 
-	if command.Example != "" {
-		fmt.Fprintln(writer, "\nExample:")
-		fmt.Fprintf(writer, "  %s\n", command.Example)
+	if len(command.Examples) > 0 {
+		heading := "\nExamples:"
+		if len(command.Examples) == 1 {
+			heading = "\nExample:"
+		}
+		fmt.Fprintln(writer, heading)
+		for _, example := range command.Examples {
+			fmt.Fprintf(writer, "  %s\n", example)
+		}
 	}
 }
 
