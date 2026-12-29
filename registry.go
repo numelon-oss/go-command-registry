@@ -176,6 +176,9 @@ func (registry *Registry[Environment]) finish(
 
 func containsHelp(args []string) bool {
 	for _, argument := range args {
+		if argument == "--" {
+			break
+		}
 		if argument == "--help" || argument == "-h" {
 			return true
 		}
